@@ -1,15 +1,76 @@
-﻿# SIA-TI: IA, n8n y base de datos
+﻿# sia-ti-ia-n8n-db
 
-Repositorio del proyecto SIA-TI relacionado con la integración de inteligencia artificial, n8n y una base de datos.
+Repositorio de orquestación de inteligencia artificial para la plataforma inteligente de gestión de incidentes TI (SIA-TI). Contiene únicamente los flujos de n8n, la configuración local de n8n y Qdrant, scripts de soporte para indexación y la documentación técnica del componente de IA.
 
-## Estado
+## Estado actual
 
-Proyecto en etapa inicial. La arquitectura, los requisitos funcionales y las instrucciones de instalación se documentarán conforme se definan.
+**Estructura inicial, sin implementación.** Los archivos de flujos, scripts y documentación están preparados como base para el desarrollo posterior sobre `dev`.
 
-## Contenido
+## Rol en la arquitectura general
 
-Este repositorio inicia la documentación del proyecto. Aquí se agregarán los flujos de automatización, la configuración de la base de datos y los componentes de inteligencia artificial que formen parte de su alcance.
+Este repositorio encapsula la capa de orquestación IA y recuperación aumentada por generación (RAG):
 
-## Desarrollo
+- **Frontend:** nunca se comunica directamente con n8n, Qdrant ni Gemini.
+- **Backend (Express):** único consumidor autorizado de los webhooks de n8n; gestiona la lógica de negocio y la persistencia principal.
+- **Orquestación IA (`sia-ti-ia-n8n-db`):** recibe solicitudes del backend vía webhooks en n8n, genera embeddings y respuestas con Gemini y consulta o actualiza vectores en Qdrant.
 
-Antes de ejecutar el proyecto, consulta la documentación que se incorpore en este repositorio. No agregues credenciales ni secretos al control de versiones; utiliza variables de entorno para la configuración sensible.
+## Stack tecnológico
+
+- **n8n:** orquestador de flujos en ejecución local.
+- **Qdrant:** base de datos vectorial en ejecución local.
+- **Gemini:** generación de embeddings y respuestas en el flujo RAG.
+
+> Toda la ejecución se realiza en entorno local. No agregues credenciales ni secretos al repositorio; utiliza `.env.example` como referencia para tu archivo `.env` local.
+
+## Flujos principales
+
+1. **Flujo 1 — Indexación (`workflows/flow1-indexacion.json`)**
+   - `Backend → n8n → embeddings Gemini → Qdrant`
+   - Indexa la base de conocimiento evitando duplicados y soportando actualización de registros existentes.
+
+2. **Flujo 2 — RAG (`workflows/flow2-rag.json`)**
+   - `Incidente → embedding → consulta en Qdrant → filtro por umbral → contexto → generación con Gemini → respuesta, fuentes y similitudes`
+   - Recupera los fragmentos relevantes por encima del umbral configurado y devuelve una respuesta fundamentada junto con sus fuentes y puntajes de similitud.
+
+## Estructura del repositorio
+
+```text
+sia-ti-ia-n8n-db/
+├── README.md                    # Documentación general, arquitectura y convenciones del repo
+├── AI_USAGE.md                  # Plantilla de registro del uso de herramientas de IA
+├── .gitignore                   # Exclusiones de entorno local, datos de n8n/Qdrant y logs
+├── .env.example                 # Plantilla de variables de entorno sin valores
+├── workflows/                   # Flujos exportados de n8n en formato JSON
+│   ├── flow1-indexacion.json    # Flujo de indexación y actualización en Qdrant
+│   └── flow2-rag.json           # Flujo de consulta RAG con Qdrant y Gemini
+├── docs/                        # Documentación técnica del componente de IA
+│   ├── contrato-webhooks.md     # Contrato JSON de webhooks acordado con el backend
+│   ├── prompts.md               # Prompts del sistema RAG y su justificación
+│   └── calibracion-umbral.md    # Calibración y justificación del umbral de similitud
+├── evaluation/                  # Set de evaluación de consultas RAG
+│   └── .gitkeep                 # Marcador para mantener el directorio en Git
+└── scripts/                     # Utilidades de mantenimiento de la base vectorial
+    └── reindex-all.js           # Script de reindexación completa (pendiente de implementación)
+```
+
+## Estrategia de ramas
+
+- `main`: rama estable; solo recibe merges o pull requests cuando una versión está validada y estable. No se hacen commits directos a `main` una vez iniciada la implementación.
+- `dev`: rama principal de integración creada desde `main`.
+- `feature/*`: nuevas funcionalidades, flujos o mejoras, creadas desde `dev`.
+- `fix/*`: correcciones de errores, creadas desde `dev`.
+
+## Convención de commits
+
+Se utiliza **Conventional Commits** en inglés, en minúsculas, en una sola línea y sin punto final:
+
+```text
+tipo(scope): description
+```
+
+Ejemplos:
+
+- `chore(repo): create initial folder structure`
+- `chore(config): add gitignore and env.example`
+- `docs(ai): add ai usage template`
+- `docs(readme): document architecture and repo structure`
