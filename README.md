@@ -48,10 +48,23 @@ sia-ti-ia-n8n-db/
 │   ├── prompts.md               # Prompts del sistema RAG y su justificación
 │   └── calibracion-umbral.md    # Calibración y justificación del umbral de similitud
 ├── evaluation/                  # Set de evaluación de consultas RAG
-│   └── .gitkeep                 # Marcador para mantener el directorio en Git
+│   └── README.md                # Formato esperado del set de evaluación entregado por W
 └── scripts/                     # Utilidades de mantenimiento de la base vectorial
     └── reindex-all.js           # Script de reindexación completa (pendiente de implementación)
 ```
+
+## Responsables por carpeta
+
+| Ruta | Responsable | Rol de los demás |
+|---|---|---|
+| `workflows/` | L (dueño) | D y W solo revisan PRs |
+| `scripts/reindex-all.js` | L (dueño) | D revisa |
+| `docs/prompts.md`, `docs/calibracion-umbral.md` | L (dueño) | W aporta resultados del set de evaluación |
+| `docs/contrato-webhooks.md` | L y D (colaboran) | Se acuerda con el backend; cambios por PR |
+| `evaluation/` | W (aporta ~30 consultas con artículo esperado) | L lo consume para calibrar el umbral |
+| `.env.example` | L (dueño) | D lo sincroniza con el `.env.example` del backend |
+| `AI_USAGE.md` | Todos escriben su sección | L consolida en este repo |
+| `README.md`, `.gitignore` | L (dueño) | Cambios de otros por PR |
 
 ## Estrategia de ramas
 
