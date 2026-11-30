@@ -1,4 +1,4 @@
-﻿# sia-ti-ia-n8n-db
+# sia-ti-ia-n8n-db
 
 Repositorio de orquestación de inteligencia artificial para la plataforma inteligente de gestión de incidentes TI (SIA-TI). Contiene únicamente los flujos de n8n, la configuración local de n8n y Qdrant, scripts de soporte para indexación y la documentación técnica del componente de IA.
 
