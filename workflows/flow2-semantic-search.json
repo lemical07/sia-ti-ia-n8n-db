@@ -1,0 +1,194 @@
+{
+  "name": "Flujo 2a - Busqueda Semantica (RF04)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "semantic-search",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Webhook Busqueda Semantica",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "semantic-search",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "webhook-secret-auth",
+          "name": "Webhook Secret Header Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst query = typeof body.query === 'string' ? body.query.trim() : '';\nconst topK = body.topK;\nconst threshold = body.threshold;\n\nconst topKValido = Number.isInteger(topK) && topK >= 3 && topK <= 5;\nconst thresholdValido = typeof threshold === 'number' && threshold >= 0 && threshold <= 1;\n\nif (!query || !topKValido || !thresholdValido) {\n  return [{\n    json: {\n      valid: false,\n      errorBody: {\n        status: 'error',\n        code: 'INVALID_REQUEST',\n        message: 'Se requiere query no vacio, topK entero entre 3 y 5, y threshold entre 0 y 1'\n      }\n    }\n  }];\n}\n\nreturn [{ json: { valid: true, query, topK, threshold } }];"
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Validar solicitud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "cond-valid",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Es solicitud valida",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.errorBody }}",
+        "options": { "responseCode": 400 }
+      },
+      "id": "b1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Responder 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [880, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'models/gemini-embedding-001', content: { parts: [{ text: $json.query }] }, taskType: 'RETRIEVAL_QUERY', outputDimensionality: 3072 }) }}",
+        "options": {}
+      },
+      "id": "b1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Generar embedding consulta",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 220],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gemini-api-auth",
+          "name": "Gemini Header Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.QDRANT_URL }}/collections/sia_ti_documents/points/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ vector: $json.embedding.values, limit: $('Validar solicitud').item.json.topK, score_threshold: $('Validar solicitud').item.json.threshold, with_payload: true }) }}",
+        "options": {}
+      },
+      "id": "b1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Buscar en Qdrant",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 220],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "qdrant-api-auth",
+          "name": "Qdrant Header Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.result || [];\nconst results = raw.map((item) => ({\n  articleId: item.payload?.articleId ?? item.id,\n  title: item.payload?.title || '',\n  category: item.payload?.category || 'General',\n  similarity: Number((item.score || 0).toFixed(4))\n}));\n\nif (results.length === 0) {\n  return [{ json: { status: 'no_results', results: [] } }];\n}\n\nreturn [{ json: { status: 'ok', results } }];"
+      },
+      "id": "b1b2c3d4-0007-4000-8000-000000000007",
+      "name": "Formatear resultados",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "b1b2c3d4-0008-4000-8000-000000000008",
+      "name": "Responder 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1560, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'error', code: 'EMBEDDING_FAILED', message: 'Error al generar el embedding con Gemini' } }}",
+        "options": { "responseCode": 502 }
+      },
+      "id": "b1b2c3d4-0009-4000-8000-000000000009",
+      "name": "Responder 502 Gemini",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1120, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'error', code: 'VECTOR_DB_UNAVAILABLE', message: 'Qdrant no esta disponible' } }}",
+        "options": { "responseCode": 503 }
+      },
+      "id": "b1b2c3d4-0010-4000-8000-000000000010",
+      "name": "Responder 503 Qdrant",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1340, 420]
+    }
+  ],
+  "connections": {
+    "Webhook Busqueda Semantica": {
+      "main": [[{ "node": "Validar solicitud", "type": "main", "index": 0 }]]
+    },
+    "Validar solicitud": {
+      "main": [[{ "node": "Es solicitud valida", "type": "main", "index": 0 }]]
+    },
+    "Es solicitud valida": {
+      "main": [
+        [{ "node": "Generar embedding consulta", "type": "main", "index": 0 }],
+        [{ "node": "Responder 400", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generar embedding consulta": {
+      "main": [
+        [{ "node": "Buscar en Qdrant", "type": "main", "index": 0 }],
+        [{ "node": "Responder 502 Gemini", "type": "main", "index": 0 }]
+      ]
+    },
+    "Buscar en Qdrant": {
+      "main": [
+        [{ "node": "Formatear resultados", "type": "main", "index": 0 }],
+        [{ "node": "Responder 503 Qdrant", "type": "main", "index": 0 }]
+      ]
+    },
+    "Formatear resultados": {
+      "main": [[{ "node": "Responder 200", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
