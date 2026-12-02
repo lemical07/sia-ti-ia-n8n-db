@@ -11,10 +11,16 @@ Repositorio de orquestación de inteligencia artificial para la plataforma intel
 
 ## Rol en la arquitectura general
 
-Este repositorio encapsula la capa de orquestación IA y recuperación aumentada por generación (RAG):
+Este repositorio encapsula la capa de orquestación IA y recuperación aumentada por generación (RAG) dentro del ecosistema **SIA-TI**:
 
-- **Frontend (`sia-ti-frontend`):** nunca se comunica directamente con n8n, Qdrant ni Gemini; solo consume `/api` del backend.
-- **Backend (`sia-ti-back-end`, Express + MySQL):** único consumidor autorizado de los webhooks de n8n; valida fuentes activas/verificadas en MySQL y persiste el historial de consultas, respuestas, fuentes y calificaciones.
+| Repositorio | Responsable | Enlace |
+|---|---|---|
+| **Orquestación IA (`sia-ti-ia-n8n-db`)** | dev3 (Lem) | https://github.com/lemical07/sia-ti-ia-n8n-db |
+| **Backend Express + MySQL (`sia-ti-back-end`)** | dev1 (Dani) | https://github.com/danielAVAR/sia-ti-back-end |
+| **Frontend Vanilla (`sia-ti-frontend`)** | dev2 (Wilder) | https://github.com/WilKtu/sia-ti-frontend |
+
+- **Frontend ([`sia-ti-frontend`](https://github.com/WilKtu/sia-ti-frontend)):** nunca se comunica directamente con n8n, Qdrant ni Gemini; solo consume `/api` del backend.
+- **Backend ([`sia-ti-back-end`](https://github.com/danielAVAR/sia-ti-back-end), Express + MySQL):** único consumidor autorizado de los webhooks de n8n; valida fuentes activas/verificadas en MySQL y persiste el historial de consultas, respuestas, fuentes y calificaciones.
 - **Orquestación IA (`sia-ti-ia-n8n-db`):** recibe solicitudes del backend vía webhooks en n8n protegidos con `X-Webhook-Secret`, genera embeddings (`gemini-embedding-001`, 3072 dimensiones) y respuestas (`gemini-3.8-flash`) con Gemini y gestiona vectores en Qdrant (`sia_ti_documents`, métrica `Cosine`).
 
 ## Stack tecnológico
