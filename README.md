@@ -126,7 +126,7 @@ sia-ti-ia-n8n-db/
 │   ├── prompts.md                     # Prompts del sistema RAG y su justificación
 │   └── calibracion-umbral.md          # Calibración y justificación del umbral de similitud
 ├── evaluation/                        # Set de evaluación de consultas RAG
-│   └── README.md                      # Formato esperado del set de evaluación entregado por W
+│   └── README.md                      # Formato esperado del set de evaluación entregado por dev2 (Wilder)
 └── scripts/                           # Utilidades de mantenimiento de la base vectorial
     └── reindex-all.js                 # Script de reindexación completa
 ```
@@ -135,14 +135,14 @@ sia-ti-ia-n8n-db/
 
 | Ruta | Responsable | Rol de los demás |
 |---|---|---|
-| `workflows/` | L (dueño) | D y W solo revisan PRs |
-| `scripts/reindex-all.js` | L (dueño) | D revisa |
-| `docs/prompts.md`, `docs/calibracion-umbral.md` | L (dueño) | W aporta resultados del set de evaluación |
-| `docs/contrato-webhooks.md` | L y D (colaboran) | Se acuerda con el backend; cambios por PR |
-| `evaluation/` | W (aporta ~30 consultas con artículo esperado) | L lo consume para calibrar el umbral |
-| `.env.example` | L (dueño) | D lo sincroniza con el `.env.example` del backend |
-| `AI_USAGE.md` | Todos escriben su sección | L consolida en este repo |
-| `README.md`, `.gitignore` | L (dueño) | Cambios de otros por PR |
+| `workflows/` | dev3 (Lem) — dueño | dev1 (Dani) y dev2 (Wilder) revisan PRs |
+| `scripts/reindex-all.js` | dev3 (Lem) — dueño | dev1 (Dani) revisa |
+| `docs/prompts.md`, `docs/calibracion-umbral.md` | dev3 (Lem) — dueño | dev2 (Wilder) aporta resultados del set de evaluación |
+| `docs/contrato-webhooks.md` | dev3 (Lem) y dev1 (Dani) — colaboran | Se acuerda con el backend; cambios por PR |
+| `evaluation/` | dev2 (Wilder) — aporta ~30 consultas con artículo esperado | dev3 (Lem) lo consume para calibrar el umbral |
+| `.env.example` | dev3 (Lem) — dueño | dev1 (Dani) lo sincroniza con el `.env.example` del backend |
+| `AI_USAGE.md` | Todos los desarrolladores escriben su sección | dev3 (Lem) consolida en este repo |
+| `README.md`, `.gitignore` | dev3 (Lem) — dueño | Cambios de otros desarrolladores por PR |
 
 ## Estrategia de ramas
 
