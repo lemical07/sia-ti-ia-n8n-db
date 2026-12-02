@@ -1,6 +1,6 @@
 # Contrato de Webhooks
 
-**Estado:** versión 1.0, definido por L; pendiente de aprobación de D en este PR.
+**Estado:** versión 1.0, aprobado por dev3 (Lem) y dev1 (Dani) (integrado en `dev`, PR #1).
 
 Reglas generales:
 - Solo el backend Express llama a estos webhooks. El frontend nunca.
