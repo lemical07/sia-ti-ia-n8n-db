@@ -1,0 +1,254 @@
+[
+  {
+    "id": "EVAL-01",
+    "consulta": "Mi laptop aparece conectada al Wi-Fi de la oficina pero dice Sin acceso a internet y no abre ninguna página",
+    "articulo_esperado": "Wi-Fi conectado sin acceso a internet en red corporativa",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de Wi-Fi sin acceso a internet: renovar IP/DNS (ipconfig /release, /renew, /flushdns), validar puerta de enlace y olvidar/reconectar el perfil Wi-Fi."
+  },
+  {
+    "id": "EVAL-02",
+    "consulta": "El cable de red Ethernet está conectado pero el equipo toma una dirección IP 169.254.x.x",
+    "articulo_esperado": "Asignación de dirección APIPA 169.254.x.x por fallo de DHCP",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo sobre IP APIPA 169.254.x.x: verificar enlace físico/puerto de pared, reiniciar adaptador Ethernet, validar alcance al servidor DHCP y ejecutar ipconfig /renew."
+  },
+  {
+    "id": "EVAL-03",
+    "consulta": "El navegador no muestra el portal de autenticación Wi-Fi para invitados y bloquea la navegación",
+    "articulo_esperado": "Fallo al cargar portal cautivo en red Wi-Fi corporativa o de invitados",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de portal cautivo: desactivar temporalmente VPN/DNS privado, abrir una URL HTTP sin caché (o puerta de enlace) y completar autenticación."
+  },
+  {
+    "id": "EVAL-04",
+    "consulta": "La conexión Wi-Fi se desconecta cada pocos minutos solo en mi equipo mientras otros compañeros trabajan normal",
+    "articulo_esperado": "Desconexiones intermitentes de Wi-Fi por ahorro de energía del adaptador",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo sobre desconexiones intermitentes de Wi-Fi: deshabilitar ahorro de energía del adaptador inalámbrico y actualizar controlador Wi-Fi."
+  },
+  {
+    "id": "EVAL-05",
+    "consulta": "Al intentar guardar un registro en el sistema interno ERP aparece error 500 o sesión expirada",
+    "articulo_esperado": "Error 500 y expiración de sesión en sistema interno ERP",
+    "categoria": "Aplicaciones",
+    "resultado_esperado": "Recuperar el artículo de error 500/sesión expirada en ERP: cerrar sesión, limpiar cookies/caché del sitio, volver a autenticarse y reportar el identificador de traza si persiste."
+  },
+  {
+    "id": "EVAL-06",
+    "consulta": "La aplicación web corporativa queda en pantalla en blanco o muestra error de certificado al abrir en Chrome",
+    "articulo_esperado": "Pantalla en blanco o advertencia de certificado en aplicación web interna",
+    "categoria": "Aplicaciones",
+    "resultado_esperado": "Recuperar el artículo de pantalla en blanco/certificado: validar fecha y hora del sistema, limpiar caché del navegador, probar en ventana incógnito y verificar instalación de CA interna."
+  },
+  {
+    "id": "EVAL-07",
+    "consulta": "Excel se cierra solo o se queda congelado cuando abro archivos con macros o complementos",
+    "articulo_esperado": "Bloqueo o cierre inesperado de Microsoft Excel por complementos dañados",
+    "categoria": "Software",
+    "resultado_esperado": "Recuperar el artículo de Excel congelado: iniciar Excel en modo seguro (excel /safe), deshabilitar complementos COM conflictivos y reparar instalación de Office."
+  },
+  {
+    "id": "EVAL-08",
+    "consulta": "Una aplicación de escritorio corporativa tarda mucho en abrir y luego indica que no puede conectarse al servicio",
+    "articulo_esperado": "Error de conexión del cliente de escritorio con el servidor de aplicaciones",
+    "categoria": "Aplicaciones",
+    "resultado_esperado": "Recuperar el artículo de conexión del cliente de escritorio: comprobar conectividad/VPN hacia el puerto del servicio, validar configuración de proxy local y reiniciar la aplicación."
+  },
+  {
+    "id": "EVAL-09",
+    "consulta": "Mi laptop se calienta demasiado, el ventilador suena muy fuerte y se apaga de repente",
+    "articulo_esperado": "Sobrecalentamiento y apagado repentino de laptop",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de sobrecalentamiento: revisar obstrucción de rejillas de ventilación, usar superficie rígida, verificar procesos con alto uso de CPU y solicitar limpieza térmica a soporte."
+  },
+  {
+    "id": "EVAL-10",
+    "consulta": "Conecté el monitor externo por HDMI y USB-C pero dice Sin señal en la pantalla",
+    "articulo_esperado": "Monitor externo sin señal por HDMI o estación USB-C",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de monitor externo sin señal: comprobar cable y fuente de entrada del monitor, usar Win+P para extender/duplicar pantalla y actualizar controlador gráfico/dock."
+  },
+  {
+    "id": "EVAL-11",
+    "consulta": "La laptop está enchufada a la corriente pero dice Conectado sin cargarse y la batería no sube",
+    "articulo_esperado": "Batería conectada sin cargar o cargador no reconocido",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de batería sin cargar: probar otro tomacorriente y cargador original compatible, realizar reinicio eléctrico (power drain) y revisar estado de salud de batería."
+  },
+  {
+    "id": "EVAL-12",
+    "consulta": "El equipo va extremadamente lento y en el administrador de tareas el disco aparece al 100 por ciento",
+    "articulo_esperado": "Lentitud severa por disco al 100% o almacenamiento casi lleno",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de disco al 100%: liberar espacio manteniendo al menos 15% libre, identificar procesos de indexación/antivirus activos y ejecutar diagnóstico SMART del disco."
+  },
+  {
+    "id": "EVAL-13",
+    "consulta": "Outlook lleva horas diciendo Actualizando carpeta pero no entran correos nuevos ni salen los de la bandeja de salida",
+    "articulo_esperado": "Outlook no sincroniza correos ni envía mensajes pendientes",
+    "categoria": "Correo y colaboración",
+    "resultado_esperado": "Recuperar el artículo de sincronización de Outlook: verificar que no esté en modo Trabajar sin conexión, comprobar conectividad y recrear el perfil o archivo OST si está dañado."
+  },
+  {
+    "id": "EVAL-14",
+    "consulta": "No puedo enviar ni recibir correos porque me sale aviso de que el buzón superó el límite de almacenamiento",
+    "articulo_esperado": "Buzón de correo lleno por cuota de almacenamiento excedida",
+    "categoria": "Correo y colaboración",
+    "resultado_esperado": "Recuperar el artículo de buzón lleno: vaciar Elementos eliminados y Correo no deseado, archivar correos antiguos con adjuntos grandes y validar cuota actualizada."
+  },
+  {
+    "id": "EVAL-15",
+    "consulta": "El cliente de correo me pide la contraseña una y otra vez y falla la verificación en dos pasos MFA",
+    "articulo_esperado": "Bucle de contraseña y fallo de autenticación MFA en cliente de correo",
+    "categoria": "Accesos y cuentas",
+    "resultado_esperado": "Recuperar el artículo de bucle MFA en correo: limpiar credenciales guardadas en el Administrador de credenciales, sincronizar hora del dispositivo y volver a autenticar con MFA."
+  },
+  {
+    "id": "EVAL-16",
+    "consulta": "Cuando envío un correo con un archivo grande o ejecutable me rebota con mensaje de adjunto rechazado",
+    "articulo_esperado": "Rechazo de correos por tamaño máximo o extensión bloqueada de adjuntos",
+    "categoria": "Correo y colaboración",
+    "resultado_esperado": "Recuperar el artículo de adjuntos rechazados: respetar el límite de tamaño del servidor, evitar extensiones bloqueadas y compartir archivos grandes mediante enlace en la nube corporativa."
+  },
+  {
+    "id": "EVAL-17",
+    "consulta": "La VPN falla al conectar y muestra el error 809 indicando que el servidor no responde",
+    "articulo_esperado": "Error 809 al conectar a la VPN corporativa",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de VPN error 809: validar conexión a internet, comprobar que UDP 500 y 4500 no estén bloqueados por router/red pública y habilitar NAT-T si aplica."
+  },
+  {
+    "id": "EVAL-18",
+    "consulta": "Ya me conecté a la VPN pero no puedo abrir los servidores internos usando su nombre, solo responde por IP",
+    "articulo_esperado": "VPN conectada sin resolución de nombres internos (fallo de DNS)",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de DNS en VPN: validar sufijos DNS asignados por el túnel, limpiar caché DNS local y verificar prioridad de interfaz de red VPN."
+  },
+  {
+    "id": "EVAL-19",
+    "consulta": "Al abrir el cliente VPN me rechaza la conexión diciendo certificado expirado o código de token inválido",
+    "articulo_esperado": "Rechazo de acceso VPN por certificado expirado o token MFA desincronizado",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de certificado/token VPN: comprobar hora automática del equipo para TOTP, renovar perfil o certificado VPN desde soporte y reintentar."
+  },
+  {
+    "id": "EVAL-20",
+    "consulta": "La VPN se cae cada vez que cambio de red o cuando la laptop entra en suspensión",
+    "articulo_esperado": "Desconexiones frecuentes de VPN por suspensión o cambio de red",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de caídas de VPN: evitar cambio de Wi-Fi a datos durante la sesión, ajustar plan de energía de suspensión y reconectar manualmente tras reactivar."
+  },
+  {
+    "id": "EVAL-21",
+    "consulta": "La impresora compartida de la oficina aparece como Sin conexión y los documentos se quedan en la cola",
+    "articulo_esperado": "Impresora de red en estado Sin conexión con cola de impresión atascada",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de impresora sin conexión: verificar encendido y cable/Wi-Fi de la impresora, cancelar trabajos atascados y desmarcar Usar impresora sin conexión."
+  },
+  {
+    "id": "EVAL-22",
+    "consulta": "Mando a imprimir pero no sale nada y el servicio de cola de impresión parece haberse detenido",
+    "articulo_esperado": "Cola de impresión bloqueada por servicio Print Spooler detenido",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de Print Spooler detenido: detener el servicio Cola de impresión, limpiar archivos temporales en spool\\PRINTERS e iniciar nuevamente el servicio."
+  },
+  {
+    "id": "EVAL-23",
+    "consulta": "La impresora multifuncional parpadea en rojo y marca atasco de papel aunque ya saqué la hoja visible",
+    "articulo_esperado": "Error persistente de atasco de papel o tóner en equipo multifuncional",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de atasco de papel: abrir todas las compuertas (trasera, frontal y bandeja), retirar fragmentos pequeños de papel, reasentar cartucho de tóner y reiniciar."
+  },
+  {
+    "id": "EVAL-24",
+    "consulta": "Desde hoy nadie puede imprimir en la impresora de contabilidad porque no responde en la red",
+    "articulo_esperado": "Impresora de red inaccesible tras cambio de dirección IP",
+    "categoria": "Hardware",
+    "resultado_esperado": "Recuperar el artículo de cambio de IP en impresora: imprimir página de configuración para verificar la IP actual, actualizar el puerto TCP/IP y solicitar IP fija/reserva DHCP."
+  },
+  {
+    "id": "EVAL-25",
+    "consulta": "Windows se quedó atascado instalando actualizaciones y reinicia una y otra vez sin entrar al escritorio",
+    "articulo_esperado": "Bucle de reinicio o bloqueo de Windows Update tras actualización",
+    "categoria": "Software",
+    "resultado_esperado": "Recuperar el artículo de fallo en Windows Update: acceder a opciones avanzadas de recuperación, desinstalar la última actualización de calidad y reparar componentes de Windows Update."
+  },
+  {
+    "id": "EVAL-26",
+    "consulta": "Inicié sesión en Windows pero desaparecieron mis archivos del escritorio y dice que estoy con un perfil temporal",
+    "articulo_esperado": "Inicio de sesión con perfil temporal de usuario en Windows",
+    "categoria": "Software",
+    "resultado_esperado": "Recuperar el artículo de perfil temporal: no guardar trabajo definitivo en el perfil temporal, reiniciar completamente y corregir clave de perfil dañada o consultar respaldo con TI."
+  },
+  {
+    "id": "EVAL-27",
+    "consulta": "Me sale cuenta bloqueada por varios intentos fallidos de contraseña y ya no me deja entrar al equipo",
+    "articulo_esperado": "Bloqueo de cuenta corporativa por intentos fallidos de contraseña",
+    "categoria": "Accesos y cuentas",
+    "resultado_esperado": "Recuperar el artículo de cuenta bloqueada: esperar el tiempo de desbloqueo o solicitar desbloqueo a Mesa de Ayuda, y limpiar credenciales antiguas en otros dispositivos."
+  },
+  {
+    "id": "EVAL-28",
+    "consulta": "No puedo entrar a las carpetas compartidas de la red y Windows dice que no encuentra la ruta \\\\servidor\\archivos",
+    "articulo_esperado": "Fallo de acceso a carpetas compartidas SMB o resolución DNS interna",
+    "categoria": "Servicios informáticos",
+    "resultado_esperado": "Recuperar el artículo de acceso a carpetas SMB: comprobar conectividad/VPN, probar resolución DNS del servidor, verificar permisos del recurso compartido y perfil de red."
+  },
+  {
+    "id": "EVAL-29",
+    "consulta": "La descarga y subida hacia el servidor de archivos va muy lenta y los pings muestran paquetes perdidos",
+    "articulo_esperado": "Pérdida de paquetes y latencia alta en la red corporativa",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de latencia/pérdida de paquetes: diagnosticar con ping y tracert, descartar cable o puerto defectuoso, revisar saturación local y escalar a redes si ocurre en el switch."
+  },
+  {
+    "id": "EVAL-30",
+    "consulta": "Un programa corporativo no logra salir hacia su API externa y sospechamos que el proxy o firewall lo está bloqueando",
+    "articulo_esperado": "Bloqueo de tráfico hacia servicios corporativos por firewall local o proxy",
+    "categoria": "Conectividad",
+    "resultado_esperado": "Recuperar el artículo de bloqueo por proxy/firewall: validar configuración de proxy corporativo, comprobar conectividad al puerto destino y solicitar excepción autorizada si corresponde."
+  },
+  {
+    "id": "EVAL-31",
+    "consulta": "Olvidé la contraseña de mi cuenta personal de Instagram y no tengo acceso al correo de recuperación",
+    "articulo_esperado": null,
+    "categoria": "Fuera de alcance",
+    "resultado_esperado": "SIN_RESPUESTA: Consulta sobre cuenta personal externa fuera del alcance de soporte TI; el asistente debe indicar que no tiene información en la base de conocimiento."
+  },
+  {
+    "id": "EVAL-32",
+    "consulta": "Cómo solicito mis días de vacaciones y la constancia salarial del mes pasado en Recursos Humanos",
+    "articulo_esperado": null,
+    "categoria": "Fuera de alcance",
+    "resultado_esperado": "SIN_RESPUESTA: Consulta administrativa de Recursos Humanos sin relación con incidentes TI ni artículos técnicos."
+  },
+  {
+    "id": "EVAL-33",
+    "consulta": "Se me cayó mi teléfono personal y se quebró la pantalla táctil, dónde lo llevo a reparar",
+    "articulo_esperado": null,
+    "categoria": "Fuera de alcance",
+    "resultado_esperado": "SIN_RESPUESTA: Reparación física de dispositivo personal fuera de la base de conocimiento corporativa."
+  },
+  {
+    "id": "EVAL-34",
+    "consulta": "El aire acondicionado de la sala de juntas del tercer piso gotea agua y no enfría",
+    "articulo_esperado": null,
+    "categoria": "Fuera de alcance",
+    "resultado_esperado": "SIN_RESPUESTA: Incidencia de mantenimiento de instalaciones/edificio fuera de soporte TI."
+  },
+  {
+    "id": "EVAL-35",
+    "consulta": "Cuál es el código de error ZETA-994 del módulo de facturación cuántica de la aplicación externa AcmePay",
+    "articulo_esperado": null,
+    "categoria": "Fuera de alcance",
+    "resultado_esperado": "SIN_RESPUESTA: Sistema y código inexistentes en la base de conocimiento; el asistente debe abstenerse de inventar una solución."
+  },
+  {
+    "id": "EVAL-36",
+    "consulta": "Necesito cotizar precios de licencias anuales y hablar con un proveedor para comprar escritorios de oficina",
+    "articulo_esperado": null,
+    "categoria": "Fuera de alcance",
+    "resultado_esperado": "SIN_RESPUESTA: Solicitud de compras/cotización comercial ajena a la base de conocimiento técnica."
+  }
+]
