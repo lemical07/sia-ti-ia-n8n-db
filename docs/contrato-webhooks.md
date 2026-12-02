@@ -1,6 +1,6 @@
 # Contrato de Webhooks
 
-**Estado:** borrador v0.1, redactado por L, pendiente de confirmación de D.
+**Estado:** versión 1.0, definido por L; pendiente de aprobación de D en este PR.
 
 Reglas generales:
 - Solo el backend Express llama a estos webhooks. El frontend nunca.
@@ -18,7 +18,7 @@ Reglas generales:
 | Task type al consultar | `RETRIEVAL_QUERY` |
 | Colección Qdrant | `sia_ti_documents` (3072 dimensiones, distancia coseno) |
 | ID del punto en Qdrant | El `articleId` entero de MySQL |
-| Payload del punto | `articleId`, `title`, `category`, `contentHash`, `indexedAt` |
+| Payload del punto | `articleId`, `title`, `category`, `problem`, `symptoms`, `cause`, `solution`, `contentHash`, `indexedAt` |
 | Hash del contenido | SHA-256 de `title + problem + symptoms + cause + solution` |
 
 ## 1. Indexar o retirar un artículo
@@ -58,8 +58,13 @@ Lo llama el backend al crear, editar, activar, desactivar o verificar un artícu
 3. La operación es idempotente: repetir el mismo request da el mismo resultado.
 
 ### Response (200)
+Para `indexed` y `unchanged`:
 ```json
 { "status": "indexed", "articleId": 12, "contentHash": "e3b0c442..." }
+```
+Para `removed` (no incluye `contentHash`):
+```json
+{ "status": "removed", "articleId": 12 }
 ```
 
 | `status` | Significado |
@@ -167,15 +172,16 @@ Formato único:
 
 | Variable | Dónde se usa | Ejemplo de uso |
 |---|---|---|
-| `N8N_WEBHOOK_URL` | Backend | URL base de los webhooks |
-| `N8N_TIMEOUT_MS` | Backend | Tiempo máximo de espera por llamada |
+| `N8N_WEBHOOK_URL` | Backend | URL base de los webhooks de producción (`/webhook`) |
+| `N8N_WEBHOOK_SECRET` | Backend y n8n | Secreto compartido enviado en el encabezado `X-Webhook-Secret` |
+| `N8N_TIMEOUT_MS` | Backend | Tiempo máximo de espera por llamada (`30000` ms) |
 | `SIMILARITY_THRESHOLD` | Backend | Valor que se envía en `threshold` |
 | `TOP_K` | Backend | Valor que se envía en `topK` |
 | `GEMINI_API_KEY` | n8n | Credencial de Gemini |
-| `QDRANT_URL`, `QDRANT_COLLECTION` | n8n | Conexión a Qdrant |
+| `QDRANT_URL`, `QDRANT_COLLECTION`, `QDRANT_API_KEY` | n8n | Conexión a Qdrant |
 
-## Decisiones pendientes con D
-- Confirmar el cuerpo completo del artículo en el request de indexación.
-- ¿Se protegen los webhooks con una cabecera secreta (por ejemplo `X-Webhook-Secret`)? Si sí, agregar la variable `N8N_WEBHOOK_SECRET` en ambos `.env.example`.
-- Valor de `N8N_TIMEOUT_MS` (sugerido: 30000 para RAG, porque incluye una llamada de generación).
-- Si D prefiere un solo webhook para búsqueda y RAG, se puede fusionar `semantic-search` dentro de `rag-assist`.
+## Decisiones tomadas
+- El request de indexación (`index-article`) lleva el artículo completo; n8n no consulta MySQL.
+- Todos los webhooks exigen el encabezado `X-Webhook-Secret` (variable de entorno `N8N_WEBHOOK_SECRET`).
+- `N8N_TIMEOUT_MS=30000` para todas las llamadas hacia n8n.
+- Se mantienen tres webhooks separados: `index-article`, `semantic-search` y `rag-assist`.
